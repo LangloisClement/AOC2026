@@ -20,15 +20,18 @@ def calc_button(input):
             continue
         m = re.match(r_oct, i)
         if m:
-            r = int(oct(r)[2:])
+            temp = int(oct(r)[2:])
+            r = temp if len(str(temp)) < 5 else r
             continue
         m = re.match(r_number, i)
         if m:
-            r = 10 * r + int(m.group(1))
+            temp = 10 * r + int(m.group(1))
+            r = temp if len(str(temp)) < 5 else r
             continue
         m = re.match(r_multi, i)
         if m:
-            r *= int(m.group(1))
+            temp = r * int(m.group(1))
+            r = temp if len(str(temp)) < 5 else r
             continue
         m = re.match(r_div, i)
         if m:
@@ -64,5 +67,20 @@ def part1():
     for c3 in combos_3:
         res.add(calc_button(c3))
 
-    sorted(res)
+    return reduce(lambda a, r: a + r, res, 0)
+
+
+def part2():
+
+    buttons = []
+    # with files("input").joinpath("inputD5.txt").open("r") as textInput:
+    with files("input").joinpath("test.txt").open("r") as textInput:
+        buttons = textInput.readline().strip().split(" ")
+
+    combos = [list(product(buttons, repeat=n)) for n in range(len(buttons)+1)]
+    res = set([0])
+    for cs in combos:
+        for cb in cs:
+            res.add(calc_button(cb))
+
     return reduce(lambda a, r: a + r, res, 0)
