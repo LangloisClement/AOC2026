@@ -14,31 +14,25 @@ r_bksp = r"\[bksp\]"
 def calc_button(input):
     r = 0
     for i in input:
-        m = re.match(r_bksp, i)
-        if m:
+        if m := re.match(r_bksp, i):
             r //= 10
             continue
-        m = re.match(r_oct, i)
-        if m:
+        if m := re.match(r_oct, i):
             temp = int(oct(r)[2:])
             r = temp if len(str(temp)) < 5 else r
             continue
-        m = re.match(r_number, i)
-        if m:
+        if m := re.match(r_number, i):
             temp = 10 * r + int(m.group(1))
             r = temp if len(str(temp)) < 5 else r
             continue
-        m = re.match(r_multi, i)
-        if m:
+        if m := re.match(r_multi, i):
             temp = r * int(m.group(1))
             r = temp if len(str(temp)) < 5 else r
             continue
-        m = re.match(r_div, i)
-        if m:
+        if m := re.match(r_div, i):
             r //= int(m.group(1))
             continue
-        m = re.match(r_change, i)
-        if m:
+        if m := re.match(r_change, i):
             t = str(r)
             t = t.replace(m.group(1), m.group(2))
             r = int(t)
@@ -77,7 +71,7 @@ def part2():
     with files("input").joinpath("test.txt").open("r") as textInput:
         buttons = textInput.readline().strip().split(" ")
 
-    combos = [list(product(buttons, repeat=n)) for n in range(len(buttons)+1)]
+    combos = [list(product(buttons, repeat=n)) for n in range(len(buttons) + 1)]
     res = set([0])
     for cs in combos:
         for cb in cs:
