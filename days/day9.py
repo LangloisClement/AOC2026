@@ -2,62 +2,62 @@ from importlib.resources import files
 from functools import reduce
 
 
-def check_posible_neighour(mainborad: list[str], l: int, c: int):
+def fix_pos(mainboard: list[str], l: int, c: int):
     r, up, down, left, right = 0, None, None, None, None
     # UP
     if l > 0:
-        if up := mainborad[l - 1][c] in ".|F7":
+        if up := mainboard[l - 1][c] in ".|F7":
             r += 1
     # DOWN
-    if l < len(mainborad) - 1:
-        if down := mainborad[l + 1][c] in ".|LJ":
+    if l < len(mainboard) - 1:
+        if down := mainboard[l + 1][c] in ".|LJ":
             r += 1
     # LEFT
     if c > 0:
-        if left := mainborad[l][c - 1] in ".-LF":
+        if left := mainboard[l][c - 1] in ".-LF":
             r += 1
     # RIGHT
-    if c < len(mainborad[0]) - 1:
-        if right := mainborad[l][c + 1] in ".-7J":
+    if c < len(mainboard[0]) - 1:
+        if right := mainboard[l][c + 1] in ".-7J":
             r += 1
 
     # Continuity of circuit rule
-    if up and down and (mainborad[l - 1][c] != "." and mainborad[l + 1][c] != "."):
-        mainborad[l] = mainborad[l][:c] + "|" + mainborad[l][c + 1 :]
+    if up and down and (mainboard[l - 1][c] != "." and mainboard[l + 1][c] != "."):
+        mainboard[l] = mainboard[l][:c] + "|" + mainboard[l][c + 1 :]
         return (l, c, "|")
-    if left and right and (mainborad[l][c - 1] != "." and mainborad[l][c + 1] != "."):
-        mainborad[l] = mainborad[l][:c] + "-" + mainborad[l][c + 1 :]
+    if left and right and (mainboard[l][c - 1] != "." and mainboard[l][c + 1] != "."):
+        mainboard[l] = mainboard[l][:c] + "-" + mainboard[l][c + 1 :]
         return (l, c, "-")
-    if up and left and (mainborad[l - 1][c] != "." and mainborad[l][c - 1] != "."):
-        mainborad[l] = mainborad[l][:c] + "J" + mainborad[l][c + 1 :]
+    if up and left and (mainboard[l - 1][c] != "." and mainboard[l][c - 1] != "."):
+        mainboard[l] = mainboard[l][:c] + "J" + mainboard[l][c + 1 :]
         return (l, c, "J")
-    if up and right and (mainborad[l - 1][c] != "." and mainborad[l][c + 1] != "."):
-        mainborad[l] = mainborad[l][:c] + "L" + mainborad[l][c + 1 :]
+    if up and right and (mainboard[l - 1][c] != "." and mainboard[l][c + 1] != "."):
+        mainboard[l] = mainboard[l][:c] + "L" + mainboard[l][c + 1 :]
         return (l, c, "L")
-    if down and left and (mainborad[l + 1][c] != "." and mainborad[l][c - 1] != "."):
-        mainborad[l] = mainborad[l][:c] + "7" + mainborad[l][c + 1 :]
+    if down and left and (mainboard[l + 1][c] != "." and mainboard[l][c - 1] != "."):
+        mainboard[l] = mainboard[l][:c] + "7" + mainboard[l][c + 1 :]
         return (l, c, "7")
-    if down and right and (mainborad[l + 1][c] != "." and mainborad[l][c + 1] != "."):
-        mainborad[l] = mainborad[l][:c] + "F" + mainborad[l][c + 1 :]
+    if down and right and (mainboard[l + 1][c] != "." and mainboard[l][c + 1] != "."):
+        mainboard[l] = mainboard[l][:c] + "F" + mainboard[l][c + 1 :]
         return (l, c, "F")
     if r == 2:
         if up and down:
-            mainborad[l] = mainborad[l][:c] + "|" + mainborad[l][c + 1 :]
+            mainboard[l] = mainboard[l][:c] + "|" + mainboard[l][c + 1 :]
             return (l, c, "|")
         if up and left:
-            mainborad[l] = mainborad[l][:c] + "J" + mainborad[l][c + 1 :]
+            mainboard[l] = mainboard[l][:c] + "J" + mainboard[l][c + 1 :]
             return (l, c, "J")
         if up and right:
-            mainborad[l] = mainborad[l][:c] + "L" + mainborad[l][c + 1 :]
+            mainboard[l] = mainboard[l][:c] + "L" + mainboard[l][c + 1 :]
             return (l, c, "L")
         if down and left:
-            mainborad[l] = mainborad[l][:c] + "7" + mainborad[l][c + 1 :]
+            mainboard[l] = mainboard[l][:c] + "7" + mainboard[l][c + 1 :]
             return (l, c, "7")
         if down and right:
-            mainborad[l] = mainborad[l][:c] + "F" + mainborad[l][c + 1 :]
+            mainboard[l] = mainboard[l][:c] + "F" + mainboard[l][c + 1 :]
             return (l, c, "F")
         if left and right:
-            mainborad[l] = mainborad[l][:c] + "-" + mainborad[l][c + 1 :]
+            mainboard[l] = mainboard[l][:c] + "-" + mainboard[l][c + 1 :]
             return (l, c, "-")
     return ()
 
@@ -92,7 +92,6 @@ def part1():
         # with files("input").joinpath("test.txt").open("r") as textInput:
         mainboard = [line.strip() for line in textInput.readlines()]
 
-    changes = []
     L = len(mainboard)
     C = len(mainboard[0])
     while True:
@@ -101,10 +100,8 @@ def part1():
             for c in range(C):
                 if mainboard[l][c] != ".":
                     continue
-                posible_neighour = check_posible_neighour(mainboard, l, c)
-                if len(posible_neighour) == 3:
+                if fix_pos(mainboard, l, c):
                     changed = True
-                    changes.append(posible_neighour)
         if not changed:
             break
 
