@@ -50,15 +50,15 @@ def part2():
                     if grid[ll][cc] == "#":
                         if (
                             l + dist_c >= L
-                            or l - dist_l < 0
-                            or l + dist_c >= L
-                            or l - dist_c < 0
+                            or c - dist_l < 0
+                            or l + dist_l + dist_c >= L
+                            or c + dist_c - dist_l < 0
                         ):
                             continue
                         nb_square += (
                             1
-                            if grid[l + dist_c][c] == "#"
-                            and grid[l + dist_c][cc] == "#"
+                            if grid[l + dist_c][c - dist_l] == "#"
+                            and grid[l + dist_l + dist_c][c + dist_c - dist_l] == "#"
                             else 0
                         )
 
